@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xmlns:context="http://www.springframework.org/schema/context"
+       xsi:schemaLocation="
+           http://www.springframework.org/schema/beans
+           https://www.springframework.org/schema/beans/spring-beans.xsd
+           http://www.springframework.org/schema/context
+           https://www.springframework.org/schema/context/spring-context.xsd">
+
+    <!-- Repository bean -->
+<!--    <bean id="doc" class="com.example.SpringLearnAug.Doctor">-->
+<!--        &lt;!&ndash; properties can be injected here &ndash;&gt;-->
+<!--        <property name="quality" value="Quality is invoked" />-->
+
+<!--    </bean>-->
+    <context:component-scan base-package="com.example.SpringLearnAug"></context:component-scan>
+
+
+    <!-- Service bean with Repository dependency injected -->
+<!--    <bean id="myService" class="com.example.service.MyService">-->
+<!--        &lt;!&ndash; Constructor Injection &ndash;&gt;-->
+<!--        <constructor-arg ref="myRepository" />-->
+<!--    </bean>-->
+<!--<bean id="nur" class="com.example.SpringLearnAug.nurse"></bean>-->
+</beans>

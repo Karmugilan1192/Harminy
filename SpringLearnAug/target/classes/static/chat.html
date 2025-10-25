@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Spring Chat</title>
+    <script src="https://cdn.jsdelivr.net/npm/sockjs-client/dist/sockjs.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/stompjs/lib/stomp.min.js"></script>
+</head>
+<body>
+<h2>Spring WebSocket Chat</h2>
+<input id="sender" placeholder="Your name">
+<input id="message" placeholder="Message">
+<button onclick="sendMessage()">Send</button>
+
+<ul id="messages"></ul>
+
+<script>
+    var socket = new SockJS('/chat');
+    var stompClient = Stomp.over(socket);
+    stompClient.connect({}, function () {
+        stompClient.subscribe('/topic/public', function (message) {
+            var msg = JSON.parse(message.body);
+            var li = document.createElement('li');
+            li.textContent = msg.timestamp + " | " + msg.sender + ": " + msg.content;
+            document.getElementById('messages').appendChild(li);
+        });
+    });
+
+    function sendMessage() {
+        var sender = document.getElementById('sender').value;
+        var content = document.getElementById('message').value;
+        stompClient.send("/app/sendMessage", {}, JSON.stringify({
+            sender: sender,
+            content: content
+        }));
+        document.getElementById('message').value = '';
+    }
+</script>
+</body>
+</html>
